@@ -22,9 +22,29 @@ jobs:
       - name: Run tests
         run: pytest -v
 
-  deploy:
+  build:
     needs: test
     runs-on: ubuntu-latest
     steps:
-      - name: Pretend deploy
-        run: echo "Tests passed, deploying..."
+
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t p4-app:${{ github.sha}} .
+
+      - name: Smoke test the image
+        run: |
+          OUTPUT=$(docker run --rm p4-app:${{ github.sha }})
+          echo "$OUTPUT"
+          echo "$OUTPUT" | grep "add(2,3) = 5"
+
+      -name: Show image size
+       run: docker images p4-app
+
+    deploy:
+      needs: build
+      runs-on: Ubuntu-latest
+      steps:
+        - name: Pretend deploy
+          run: echo "Tests passed and image built, deploying..."
