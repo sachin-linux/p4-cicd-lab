@@ -14,8 +14,8 @@ jobs:
       - name: Say hello
         run: echo "Triggered by $GITHUB_ACTOR on commit $GITHUB_SHA"
 
-      -name: Inspect the runner
-       run: |
+      - name: Inspect the runner
+        run: |
          uname -a
          whoami
          pwd
