@@ -1,0 +1,22 @@
+name: Hello Pipeline
+
+on:                         # TRIGGER: when does it run?
+  push:
+    branches: [main]
+
+jobs:
+  hello:                    # JOB name
+    runs-on: ubuntu-latest      #RUNNER: GitHub gives you a fresh ubuntu machine
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4    # pulls your repo onto the runner
+
+      - name: Say hello
+        run: echo "Triggered by $GITHUB_ACTOR on commit $GITHUB_SHA"
+
+      -name: Inspect the runner
+       run: |
+         uname -a
+         whoami
+         pwd
+         ls -la
